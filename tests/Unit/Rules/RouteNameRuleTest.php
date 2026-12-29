@@ -68,6 +68,39 @@ final class RouteNameRuleTest extends TestCase
     }
 
     /**
+     * Provide `destroyAll` routes with whether R8 flags them.
+     *
+     * @return iterable<string, array{string, array<int, string>, array<int, string>, bool}>
+     */
+    public static function provideCollectionDeletes(): iterable
+    {
+        yield 'collection' => ['sessions', ['DELETE'], [], false];
+        yield 'nested collection' => ['users/{user}/sessions', ['DELETE'], [], false];
+        yield 'collection member' => ['sessions/{session}', ['DELETE'], [], true];
+        yield 'configured singleton' => ['profile', ['DELETE'], ['profile'], true];
+        yield 'another method' => ['sessions', ['POST'], [], true];
+        yield 'DELETE among other methods' => ['sessions', ['DELETE', 'POST'], [], true];
+    }
+
+    /**
+     * Test that `destroyAll` is accepted only for a DELETE on a collection.
+     *
+     * @param  string  $uri
+     * @param  array<int, string>  $methods
+     * @param  array<int, string>  $singletons
+     * @param  bool  $flagged
+     * @return void
+     */
+    #[DataProvider('provideCollectionDeletes')]
+    public function testAcceptsDestroyAllOnlyForACollectionDelete(string $uri, array $methods, array $singletons, bool $flagged): void
+    {
+        $route  = new NormalisedRoute($uri, $methods, 'sessions.destroyAll', explode('/', $uri), []);
+        $config = new RuleConfig([], [], [], [], singletonResources: $singletons);
+
+        self::assertCount($flagged ? 1 : 0, (new RouteNameRule)->inspect($route, $config));
+    }
+
+    /**
      * Test that the rule reports as R8 at warning severity.
      *
      * @return void

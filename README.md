@@ -46,7 +46,7 @@ reason - raises an `InvalidConfigurationException` instead of silently weakening
 | R5   | error    | No trailing or duplicate slashes                                                            |
 | R6   | error    | No duplicate route name (would break `route()` URL generation)                              |
 | R7   | error    | Standard HTTP methods only                                                                  |
-| R8   | warning  | Named routes follow `{resource}.{action}`                                                   |
+| R8   | warning  | Named routes follow `{resource}.{action}`; a collection `DELETE` may use `destroyAll`       |
 | R9   | warning  | No HTML-only `create` / `edit` action as the final literal segment                          |
 | R10  | warning  | Routes matching a configured pattern declare the required middleware                        |
 | R11  | warning  | Resource nesting no deeper than the configured number of collection levels (default three)  |
