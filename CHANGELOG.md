@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/sinemacula/laravel-route-linter/compare/v1.3.0...v1.4.0) (2026-12-29)
+
+
+### Features
+
+* accept destroyAll as the name of a collection DELETE ([#106](https://github.com/sinemacula/laravel-route-linter/issues/106)) ([2a8e074](https://github.com/sinemacula/laravel-route-linter/commit/2a8e074820ce263abad48d131203afc0374221d7))
+
 ## [1.3.0](https://github.com/sinemacula/laravel-route-linter/compare/v1.2.1...v1.3.0) (2026-11-17)
 
 
